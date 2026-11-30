@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>屏東縣敬老卡完整攻略｜互動式簡報</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 頂部導覽與進度條 */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 16px 20px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .font-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .font-btn:hover, .font-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* 投影片快速目錄 */
+    .slide-nav-tabs {
+      max-width: 1100px;
+      margin: 12px auto 0;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .slide-nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.9);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      margin-top: 10px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #fbbf24;
+      width: 12.5%;
+      transition: width 0.35s ease;
+    }
+
+    /* 主簡報舞台 */
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-header {
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .slide-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .slide-page-num {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* 封面頁樣式 */
+    .hero-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #fef3c7 100%);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid #99f6e4;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-sub);
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .kpi-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 6px;
+    }
+
+    .kpi-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* 資格互動檢測器 & 卡片網格 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .info-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-new {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .badge-warn {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* 互動篩選按鈕 */
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-sub);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* 表格樣式 */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 互動模擬器區塊 */
+    .simulator-box {
+      background: #f0fdfa;
+      border: 2px dashed var(--primary);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .sim-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .sim-group select, .sim-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .sim-result {
+      margin-top: 16px;
+      padding: 16px;
+      background: #ffffff;
+      border-radius: 12px;
+      border-left: 5px solid var(--primary);
+      font-size: 1rem;
+    }
+
+    /* 警示與限制區塊 */
+    .alert-box {
+      background: var(--danger-light);
+      border-left: 5px solid var(--danger);
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .alert-box h4 {
+      color: var(--danger);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .tip-box {
+      background: var(--accent-light);
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+
+    .tip-box h4 {
+      color: #92400e;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    /* 問答折疊手風琴 */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border: none;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-q:hover {
+      background: #f1f5f9;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-sub);
+      background: #ffffff;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* 底部翻頁控制列 */
+    footer {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto 28px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-prev {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .btn-prev:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn-next {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-next:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .key-hint {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 8px;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: 900;
+      position: absolute;
+      left: 6px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+
+    /* 字體縮放模式 */
+    body.font-large { font-size: 18px; }
+    body.font-xlarge { font-size: 20px; }
+
+    @media (max-width: 640px) {
+      .slide { padding: 20px 16px; }
+      .hero-title { font-size: 1.6rem; }
+      .slide-title { font-size: 1.4rem; }
+      .key-hint { display: none; }
+      .nav-btn { padding: 10px 16px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-badge">屏東縣社會處資訊</span>
+        <h1>屏東縣敬老卡完整攻略</h1>
+      </div>
+      <div class="font-controls" aria-label="字體大小調整">
+        <span style="font-size: 0.85rem; opacity: 0.9;">字級：</span>
+        <button class="font-btn active" onclick="setFontSize('normal', this)">標準</button>
+        <button class="font-btn" onclick="setFontSize('large', this)">放大</button>
+        <button class="font-btn" onclick="setFontSize('xlarge', this)">特大</button>
+      </div>
+    </div>
+
+    <nav class="slide-nav-tabs" id="navTabs" aria-label="簡報章節選單">
+      <button class="nav-tab active" onclick="goToSlide(0)">1. 核心總覽</button>
+      <button class="nav-tab" onclick="goToSlide(1)">2. 申請資格與新制</button>
+      <button class="nav-tab" onclick="goToSlide(2)">3. 申辦方式與文件</button>
+      <button class="nav-tab" onclick="goToSlide(3)">4. 雙錢包運作機制</button>
+      <button class="nav-tab" onclick="goToSlide(4)">5. 10大使用範圍</button>
+      <button class="nav-tab" onclick="goToSlide(5)">6. 交通與扣點限制</button>
+      <button class="nav-tab" onclick="goToSlide(6)">7. 停權罰則與謠言</button>
+      <button class="nav-tab" onclick="goToSlide(7)">8. 掛失補辦與諮詢</button>
+    </nav>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 第 1 頁：封面與核心總覽 -->
+    <section class="slide active" id="slide-0">
+      <div class="hero-box">
+        <span class="slide-tag">2026 最新版・完整互動簡報</span>
+        <h2 class="hero-title">屏東縣敬老卡｜一卡在手・暢行無阻</h2>
+        <p class="hero-subtitle">
+          結合「記名式一卡通」與縣府每月社福點數補助，涵蓋台鐵、公車、計程車、小琉球交通船、YouBike 與國民運動中心。
+        </p>
+        <button class="nav-btn btn-next" style="margin: 0 auto;" onclick="goToSlide(1)">
+          開始瀏覽簡報 ➔
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">1,000 點</div>
+          <div class="kpi-label">每月社福補助點數</div>
+          <div class="kpi-desc">1點＝1元，每月自動儲值（當月有效，月底歸零不累計）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">0 元</div>
+          <div class="kpi-label">初次辦卡完全免費</div>
+          <div class="kpi-desc">全縣 33 處鄉鎮市公所臨櫃現場製卡、當日領卡</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">10 大類</div>
+          <div class="kpi-label">多元交通與運動場域</div>
+          <div class="kpi-desc">含台鐵、公車、計程車、國道客運、復康巴士、交通船等</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">半價優待</div>
+          <div class="kpi-label">自費儲值享法定半票</div>
+          <div class="kpi-desc">點數用畢或搭乘縣外捷運/火車/公車，自費錢包享半價</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 2 頁：申請資格與 2027 新制預告 -->
+    <section class="slide" id="slide-1">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">PART 1・資格條件</span>
+          <h2 class="slide-title">誰可以申請屏東縣敬老卡？</h2>
+        </div>
+        <span class="slide-page-num">第 2 / 8 頁</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>現行符合資格對象（免排富）</h3>
+          <ul class="clean-list">
+            <li><strong>本國籍長者：</strong>設籍屏東縣，且<strong>當月年滿 65 歲以上</strong>之縣民。</li>
+            <li><strong>外籍永久居留者：</strong>領有外僑永久居留證，且居留地為屏東縣之年滿 65 歲外籍人士。</li>
+            <li><strong>申請時機提醒：</strong>年滿 65 歲「當月」即可提出申請（無須等生日當天過後即可辦理）。</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="border-color: #f59e0b; background: #fffbeb;">
+          <h3>資格擴大預告 <span class="badge-new">116年(2027)1月起</span></h3>
+          <ul class="clean-list">
+            <li><strong>原住民長者放寬至 55 歲：</strong>屏東縣政府已公告，自民國 116 年（2027 年）1 月起，開放<strong>「設籍屏東縣且年滿 55 歲以上原住民」</strong>申辦敬老卡。</li>
+            <li><strong>同享完整補助：</strong>符合資格之原住民縣民，同樣享有每月 1,000 點社福補助與各項交通優惠。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 互動資格檢測器 -->
+      <div class="simulator-box">
+        <h3 style="color: var(--primary-dark); font-size: 1.15rem;">互動工具：10 秒快速檢測申辦資格</h3>
+        <div class="sim-controls">
+          <div class="sim-group">
+            <label for="q-residency">1. 戶籍或永久居留地是否在屏東縣？</label>
+            <select id="q-residency" onchange="checkEligibility()">
+              <option value="yes">是，設籍（或永久居留）在屏東縣</option>
+              <option value="no">否，設籍在其他縣市</option>
+            </select>
+          </div>
+          <div class="sim-group">
+            <label for="q-identity">2. 您的身分別為何？</label>
+            <select id="q-identity" onchange="checkEligibility()">
+              <option value="general">一般縣民 / 外籍永久居留人士</option>
+              <option value="indigenous">具原住民身分之縣民</option>
+            </select>
+          </div>
+          <div class="sim-group">
+            <label for="q-age">3. 目前年齡區間（足歲）：</label>
+            <select id="q-age" onchange="checkEligibility()">
+              <option value="65plus">已滿 65 歲（含當月滿 65 歲）</option>
+              <option value="55to64">55 歲 ～ 64 歲</option>
+              <option value="under55">未滿 55 歲</option>
+            </select>
+          </div>
+        </div>
+        <div class="sim-result" id="eligibilityResult">
+          <strong>檢測結果：</strong>您目前已符合「屏東縣敬老卡」申辦資格！可攜帶證件至縣內任一鄉鎮市公所免費臨櫃辦理（當日領卡）。
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <h4>重要互斥規定（敬老卡 vs. 博愛卡）</h4>
+        <p>每人限辦一張社福卡。若同時符合「敬老卡（65歲以上）」與「博愛卡（身心障礙證明）」資格者，<strong>僅能擇一辦理及使用</strong>，不可重複申領。</p>
+      </div>
+    </section>
+
+    <!-- 第 3 頁：申辦方式與應備文件 -->
+    <section class="slide" id="slide-2">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">PART 2・申辦流程</span>
+          <h2 class="slide-title">申辦管道與應備文件檢核表</h2>
+        </div>
+        <span class="slide-page-num">第 3 / 8 頁</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom: 12px; color: var(--primary-dark);">兩大申辦管道比較</h3>
+          <div class="info-card" style="margin-bottom: 14px;">
+            <h3>① 臨櫃申辦（最推薦・現場領卡）</h3>
+            <ul class="clean-list">
+              <li><strong>受理地點：</strong>屏東縣<strong>全縣 33 處鄉（鎮、市）公所</strong>均可跨鄉鎮就近申辦（注意：縣府社會處無提供臨櫃製卡服務）。</li>
+              <li><strong>領卡速度：</strong>現場製卡，<strong>當日申辦即可現場領卡</strong>。</li>
+              <li><strong>舊卡升級過卡：</strong>114 年 11 月前領取的 500 點舊卡，免換卡，攜帶原卡至任一公所「過卡」即可調升為每月 1,000 點。</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>② 線上申辦（免出門・郵寄到府）</h3>
+            <ul class="clean-list">
+              <li><strong>受理平台：</strong>屏東縣政府「便民服務整合申辦平台」。</li>
+              <li><strong>作業時間：</strong>線上送件審核製卡約需 <strong>7 至 10 個工作天</strong>，完成後以郵寄方式寄送。</li>
+              <li><strong>上傳資料：</strong>需上傳身分證（或新式外僑永久居留證）正反面影像及近一年內二吋半身彩色照片電子檔。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 12px; color: var(--primary-dark);">臨櫃應備文件（點擊可勾選確認）</h3>
+          <label class="checklist-item">
+            <input type="checkbox" checked />
+            <div>
+              <strong>1. 身分證明文件：</strong>國民身分證正本及正反面影本 1 份（外籍人士檢附新式外僑永久居留證正本及影本）。
+            </div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" checked />
+            <div>
+              <strong>2. 大頭照 1 張：</strong>最近一年內 <strong>2 吋半身彩色照片 1 張</strong>（請於照片背面註明申請人姓名）。
+            </div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" />
+            <div>
+              <strong>3. 印章（或親簽）：</strong>申請人印章（若由本人親自辦理並現場簽名者免附）。
+            </div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" />
+            <div>
+              <strong>4. 委託代辦文件（非本人辦理時）：</strong>須填具「敬老卡申請委託書」，並檢附受委託人之身分證正本及影本。
+            </div>
+          </label>
+          <div class="tip-box" style="margin-top: 12px;">
+            <h4>製卡費用說明</h4>
+            <p><strong>初次申請完全免費</strong>（製卡費由縣府補助）；若因遺失、人為毀損申請第二次以上補發，需自付製卡費 <strong>110 元</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 4 頁：雙錢包運作機制 -->
+    <section class="slide" id="slide-3">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">PART 3・卡片構造與扣款邏輯</span>
+          <h2 class="slide-title">看懂敬老卡「雙錢包」運作原理</h2>
+        </div>
+        <span class="slide-page-num">第 4 / 8 頁</span>
+      </div>
+
+      <p style="margin-bottom: 18px; color: var(--text-sub);">
+        屏東縣敬老卡是一張記名式「一卡通（iPASS）」，卡片內部同時擁有<strong>兩個獨立錢包</strong>，搭車刷卡時系統會自動判斷扣款順序：
+      </p>
+
+      <div class="grid-2">
+        <div class="info-card" style="border-top: 5px solid var(--primary);">
+          <h3>錢包 A：社福補助錢包（政府發放）</h3>
+          <ul class="clean-list">
+            <li><strong>額度與價值：</strong>每月補助 <strong>1,000 點</strong>（1 點＝新臺幣 1 元）。</li>
+            <li><strong>自動入帳方式：</strong>每月 1 日起，當您首次持卡感應「屏東縣補助範圍內之刷卡機」時，系統即自動更新當月 1,000 點。</li>
+            <li><strong>有效期限：</strong>限<strong>當月有效</strong>，月底未使用完畢之點數<strong>自動歸零，無法累計至次月</strong>。</li>
+            <li><strong>適用範圍：</strong>僅限屏東縣政府公告之補助交通與運動項目。</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="border-top: 5px solid var(--accent);">
+          <h3>錢包 B：自費儲值錢包（現金加值）</h3>
+          <ul class="clean-list">
+            <li><strong>儲值地點：</strong>四大超商（7-11、全家、萊爾富、OK）、捷運站、台鐵或客運場站皆可現金加值。</li>
+            <li><strong>核心功用 1（法定半價）：</strong>搭乘全國捷運（北捷、高捷等）、輕軌、外縣市公車，或超出補助點數之台鐵/客運車資，自動享敬老<strong>半票優惠</strong>並從此錢包扣款。</li>
+            <li><strong>核心功用 2（搭車必備緩衝）：</strong>搭乘合作計程車、租借 YouBike 前，<strong>務必先自費儲值現金</strong>（餘額需大於等於 0 元），才能順利刷卡扣點！</li>
+            <li><strong>一般消費：</strong>可當作一般一卡通於超商、特約商店小額購物（扣自費現金，非扣補助點數）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 扣款試算模擬器 -->
+      <div class="simulator-box">
+        <h3 style="color: var(--primary-dark); font-size: 1.15rem;">互動試算：搭車到底扣點數還是扣現金？</h3>
+        <div class="sim-controls">
+          <div class="sim-group">
+            <label for="sim-transport">選擇交通工具：</label>
+            <select id="sim-transport" onchange="calcFare()">
+              <option value="taxi">合作計程車（例：55688 / 屏東第一衛星）</option>
+              <option value="train_pt">台鐵火車（起站或迄站在屏東縣內，非禁搭車種）</option>
+              <option value="mrt">高雄捷運 / 台北捷運 / 高雄輕軌</option>
+              <option value="bus_pt">屏東縣市區公車 / 小黃公車 / 幸福巴士</option>
+            </select>
+          </div>
+          <div class="sim-group">
+            <label for="sim-fare">單趟應付優惠票價 / 跳錶車資（元）：</label>
+            <input type="number" id="sim-fare" value="160" min="10" max="2000" oninput="calcFare()" />
+          </div>
+          <div class="sim-group">
+            <label for="sim-points">目前敬老卡剩餘補助點數：</label>
+            <input type="number" id="sim-points" value="1000" min="0" max="1000" oninput="calcFare()" />
+          </div>
+        </div>
+        <div class="sim-result" id="fareResult"></div>
+      </div>
+    </section>
+
+    <!-- 第 5 頁：10 大使用範圍全覽 -->
+    <section class="slide" id="slide-4">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">PART 4・福利地圖</span>
+          <h2 class="slide-title">每月 1,000 點可用在哪裡？（10 大項目）</h2>
+        </div>
+        <span class="slide-page-num">第 5 / 8 頁</span>
+      </div>
+
+      <div class="filter-group" role="tablist">
+        <button class="filter-btn active" onclick="filterServices('all', this)">全部項目 (10)</button>
+        <button class="filter-btn" onclick="filterServices('land', this)">陸路大眾運輸</button>
+        <button class="filter-btn" onclick="filterServices('taxi', this)">計程車與復康</button>
+        <button class="filter-btn" onclick="filterServices('sea_sport', this)">離島船班與運動</button>
+      </div>
+
+      <div class="grid-3" id="serviceCards">
+        <div class="info-card service-item" data-cat="land">
+          <h3>1. 屏東縣市區公車與客運</h3>
+          <p>補助行駛於屏東縣境內之市區公車及公路客運（含屏東客運、高雄客運、國光客運等跨域路線），依實際半價車資全額扣點。</p>
+        </div>
+
+        <div class="info-card service-item" data-cat="land">
+          <h3>2. 小黃公車與幸福巴士</h3>
+          <p>深入屏東各鄉鎮與偏鄉聚落之小黃公車、幸福巴士路線，刷卡直接扣抵社福點數，長輩就醫採買最便利。</p>
+        </div>
+
+        <div class="info-card service-item" data-cat="land">
+          <h3>3. 臺鐵火車（指定區間起迄）</h3>
+          <p>起站或迄站其中一站位於<strong>屏東縣境內車站（六塊厝至枋山區間）</strong>，單趟不限扣點上限（最高可扣至當月 1,000 點），走「地方社福卡/TPASS」專用通道驗票。</p>
+        </div>
+
+        <div class="info-card service-item" data-cat="land">
+          <h3>4. 國道客運 <span class="badge-new">擴大補助</span></h3>
+          <p>與<strong>統聯客運</strong>合作，搭乘起訖站其中一站位於屏東縣境內之國道客運路線，依實際優惠票價扣點。</p>
+        </div>
+
+        <div class="info-card service-item" data-cat="taxi">
+          <h3>5. 敬老博愛計程車 <span class="badge-new">擴大補助</span></h3>
+          <p>合作車隊：<strong>台灣大車隊（55688，含高雄地區）、屏東第一衛星車隊（08-755-1122）、捷乘交通（無障礙計程車，0905-518-365）</strong>。<strong>每趟次最高補助 100 點</strong>。</p>
+        </div>
+
+        <div class="info-card service-item" data-cat="taxi">
+          <h3>6. 身心障礙復康巴士 <span class="badge-new">擴大補助</span></h3>
+          <p>具身障身分之敬老卡持卡者，預約搭乘屏東縣復康巴士（含旅遊復康巴士），<strong>每趟次最高補助 100 點</strong>。</p>
+        </div>
+
+        <div class="info-card service-item" data-cat="sea_sport">
+          <h3>7. 小琉球交通船（3 家航運）</h3>
+          <p>東琉線與鹽琉線三大航運皆可使用點數折抵船票：<strong>琉興航運、大福琉球航運、泰富航運</strong>（依場域實際敬老優惠票價扣點）。</p>
+        </div>
+
+        <div class="info-card service-item" data-cat="land">
+          <h3>8. YouBike 2.0 / 2.0E</h3>
+          <p>須加入 YouBike 會員且<strong>借車起點位於屏東縣境內站點</strong>：YouBike 2.0 <strong>前 30 分鐘免費</strong>，第 2 個 30 分鐘起每 30 分鐘扣 10 點；2.0E 電輔車前 2 小時每 30 分鐘扣 20 點。</p>
+        </div>
+
+        <div class="info-card service-item" data-cat="sea_sport">
+          <h3>9. 屏東市國民運動中心</h3>
+          <p>可用敬老卡點數折抵屏東市國民運動中心之游泳池、體適能健身房等入場與指定樂齡課程費用。</p>
+        </div>
+
+        <div class="info-card service-item" data-cat="land">
+          <h3>10. 縣外捷運 / 輕軌（半價）</h3>
+          <p>搭乘高雄捷運、高雄輕軌、台北捷運、新北捷運、桃園機捷等縣外軌道運輸，雖不扣補助點數，但刷卡可享全國統一<strong>敬老半價優惠</strong>（扣自費儲值金）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 6 頁：使用限制與眉角全解析 -->
+    <section class="slide" id="slide-5">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">PART 5・關鍵限制</span>
+          <h2 class="slide-title">刷卡前必看！各運具使用限制一覽表</h2>
+        </div>
+        <span class="slide-page-num">第 6 / 8 頁</span>
+      </div>
+
+      <p style="margin-bottom: 14px; color: var(--text-sub);">
+        許多長輩刷卡失敗或被扣到現金，往往是因為忽略了以下特定限制，請務必留意：
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">使用項目</th>
+              <th style="width: 42%;">核心使用限制與規定</th>
+              <th style="width: 40%;">違規或不符合規定之後果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>臺鐵火車</strong></td>
+              <td>
+                1. 起站或迄站<strong>必須有一站在屏東縣內</strong>。<br>
+                2. 僅限搭乘區間(快)車、莒光號、PP推拉式自強號。<br>
+                3. <strong>嚴禁搭乘：</strong>EMU3000型新自強號、普悠瑪號、太魯閣號、觀光列車、團體列車及不發售無座票列車。
+              </td>
+              <td>
+                • 起迄站皆在屏東縣外（如高雄到台南）：不扣點數，改扣自費錢包（享半價）。<br>
+                • 誤搭禁搭列車（如新自強號）：視同無票乘車，須<strong>補收全額票價並加收 50% 違約金</strong>。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>合作計程車</strong></td>
+              <td>
+                1. <strong>先儲值再扣點：</strong>卡片自費錢包必須先儲值現金。<br>
+                2. <strong>限合作車隊：</strong>台灣大車隊、屏東第一衛星、捷乘交通（建議先電話/APP/LINE預約並告知使用敬老卡）。<br>
+                3. <strong>刷卡間隔限制：</strong>同一台車、同一卡號 <strong>10 分鐘內</strong>不可連續交易；同一台車更換不同卡號 <strong>2 分鐘內</strong>不可連續交易。<br>
+                4. <strong>單趟上限：</strong>每趟最高補助 100 點。
+              </td>
+              <td>
+                • 未先儲值現金或路邊攔到非合作車隊：無法刷卡扣點，須全額自付現金。<br>
+                • 車資超過 100 元（如 160 元）：扣 100 點後，剩餘 60 元自動從自費錢包扣除（不足再補現金）。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>YouBike 微笑單車</strong></td>
+              <td>
+                1. 必須先完成 YouBike 會員綁定。<br>
+                2. <strong>起點站必須在屏東縣境內</strong>。<br>
+                3. 卡片自費儲值金餘額<strong>必須大於等於 0 元</strong>。
+              </td>
+              <td>
+                • 在高雄市或其他縣市借車：不扣屏東補助點數，改扣自費儲值金。<br>
+                • 卡片餘額為負值時無法借車，須先加值補足。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>國道客運與航運</strong></td>
+              <td>
+                1. <strong>國道客運：</strong>限統聯客運，且起訖站須有一站在屏東縣內。<br>
+                2. <strong>離島交通船：</strong>限琉興、大福琉球、泰富等 3 家合作航運。<br>
+                3. <strong>退票限制：</strong>部分航運（如泰富航運）規定退票限當日申請且僅退還點數，隔日不受理。
+              </td>
+              <td>
+                • 搭乘非合作客運或船班：無法使用敬老卡點數折抵，須現場購票。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 7 頁：停權罰則與常見謠言澄清 -->
+    <section class="slide" id="slide-6">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">PART 6・違規罰則與闢謠</span>
+          <h2 class="slide-title">絕對不能踩的紅線！停權處分與常見迷思</h2>
+        </div>
+        <span class="slide-page-num">第 7 / 8 頁</span>
+      </div>
+
+      <div class="alert-box">
+        <h4>嚴格限制「限本人使用」— 借給家人刷卡會被停權！</h4>
+        <p>屏東縣敬老卡印有持卡人照片與姓名，<strong>僅限本人親自搭乘及使用</strong>，嚴禁轉借、轉讓或提供他人冒用（包含配偶、子女或親友）。</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="info-card" style="border-left: 4px solid #f59e0b;">
+          <h3>第 1 次查獲冒用</h3>
+          <p><strong>停止使用補助點數 1 年</strong>（期間內每月 1,000 點全數停發，僅能當一般儲值卡使用）。</p>
+        </div>
+        <div class="info-card" style="border-left: 4px solid #ef4444;">
+          <h3>第 2 次查獲冒用</h3>
+          <p><strong>停止使用補助點數 3 年</strong>，情節嚴重者並依法追究相關責任。</p>
+        </div>
+        <div class="info-card" style="border-left: 4px solid #991b1b;">
+          <h3>第 3 次查獲冒用</h3>
+          <p><strong>永久停止使用（終身取消補助資格）</strong>，無法再重新申請敬老卡社福點數。</p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 12px; color: var(--primary-dark);">點擊展開：長輩最常問的 4 大迷思與闢謠</h3>
+
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Q1：網傳「敬老卡點數沒用完會累積到下個月」或「可以去超商買東西扣點數」是真的嗎？</span>
+          <span>▼</span>
+        </button>
+        <div class="faq-a">
+          <strong>完全錯誤！</strong>每月 1,000 點限「當月使用完畢」，月底自動歸零、<strong>不會累計</strong>。此外，超商、全聯或一般商店購物只能扣除您自己儲值的「現金錢包」，<strong>絕對無法扣除政府補助的 1,000 點</strong>。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Q2：戶籍如果遷出屏東縣，敬老卡還能繼續用嗎？</span>
+          <span>▼</span>
+        </button>
+        <div class="faq-a">
+          <strong>補助會立即停止。</strong>敬老卡與戶政系統連動，一旦戶籍遷出屏東縣（或外籍人士喪失永久居留資格），縣府將自次月起停止撥付 1,000 點社福補助（卡片內剩餘的自費現金仍可正常使用或辦理退費）。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Q3：搭乘高雄捷運、高雄輕軌或台北捷運，為什麼沒有扣到 1,000 點？</span>
+          <span>▼</span>
+        </button>
+        <div class="faq-a">
+          因為屏東縣社福點數僅補助「屏東縣境內或跨縣市合作運具（如台鐵屏東起訖、統聯國道客運、合作計程車等）」。搭乘外縣市捷運與輕軌時，系統會直接扣除卡片內的<strong>自費現金錢包</strong>，但仍享有全國法定的<strong>敬老半價優惠</strong>。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Q4：之前辦的 500 點舊卡，需要重新拍照換新卡才能變 1,000 點嗎？</span>
+          <span>▼</span>
+        </button>
+        <div class="faq-a">
+          <strong>免換卡！</strong>只要攜帶原本的屏東縣敬老卡，前往縣內任一鄉鎮市公所服務櫃檯進行「過卡更新設定」，卡片額度即自動調升為每月 1,000 點（卡片內原有的自費儲值金完全不受影響）。
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 8 頁：掛失補辦與諮詢管道 -->
+    <section class="slide" id="slide-7">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">PART 7・售後與客服</span>
+          <h2 class="slide-title">卡片遺失掛失、補辦與諮詢專線</h2>
+        </div>
+        <span class="slide-page-num">第 8 / 8 頁</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>卡片遺失 / 毀損處理 3 步驟</h3>
+          <ul class="clean-list">
+            <li><strong>步驟 1（立即電話掛失）：</strong>請立刻撥打一卡通客服專線 <strong>(07) 791-2000 按 9</strong> 辦理記名卡掛失（完成掛失 3 小時後遭冒用之自費餘額損失由一卡通公司負擔）。</li>
+            <li><strong>步驟 2（前往公所補辦）：</strong>攜帶身分證正本、2 吋彩色照片 1 張及印章，前往屏東縣任一鄉鎮市公所申請補發。</li>
+            <li><strong>步驟 3（繳交製卡費）：</strong>第二次以上申請製卡（含遺失補發、人為折損），需自付製卡工本費 <strong>新臺幣 110 元</strong>（若是卡片自然感應不良且無人為損壞，可洽公所與一卡通檢測換卡）。</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="background: #f0fdfa; border-color: #99f6e4;">
+          <h3>官方諮詢與服務窗口</h3>
+          <ul class="clean-list">
+            <li><strong>屏東縣政府社會處（長青科）：</strong><br>服務專線：<strong>(08) 732-0415 轉 5396</strong><br>（負責政策規定、資格與點數異常查詢）</li>
+            <li><strong>全縣 33 處鄉（鎮、市）公所：</strong><br>負責臨櫃新辦製卡、現場領卡、舊卡過卡升級與遺失補發。</li>
+            <li><strong>一卡通票證公司客服中心：</strong><br>服務專線：<strong>(07) 791-2000</strong>（掛失按 9）<br>（負責卡片感應異常、自費儲值金退費查詢）</li>
+            <li><strong>合作計程車預約專線：</strong><br>• 台灣大車隊：手機直撥 <strong>55688</strong><br>• 屏東第一衛星：<strong>(08) 755-1122</strong><br>• 捷乘交通（無障礙）：<strong>0905-518-365</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box" style="text-align: center;">
+        <h4>簡報瀏覽完畢！</h4>
+        <p>您可以隨時點擊上方章節標籤，或使用第 2 頁「資格檢測器」、第 4 頁「扣款試算器」協助家中長輩規劃最適合的交通方式。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="nav-btn btn-prev" id="prevBtn" onclick="changeSlide(-1)" disabled>
+      ← 上一頁
+    </button>
+    <div class="key-hint">支援鍵盤左右方向鍵（← / →）切換投影片</div>
+    <button class="nav-btn btn-next" id="nextBtn" onclick="changeSlide(1)">
+      下一頁 →
+    </button>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const totalSlides = 8;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+
+      document.querySelectorAll('.slide').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+
+      const tabs = document.querySelectorAll('.nav-tab');
+      tabs.forEach((tab, i) => {
+        tab.classList.toggle('active', i === index);
+      });
+      if (tabs[index]) {
+        tabs[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      currentSlide = index;
+
+      // 更新進度條與按鈕狀態
+      const progress = ((currentSlide + 1) / totalSlides) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeSlide(step) {
+      goToSlide(currentSlide + step);
+    }
+
+    // 鍵盤方向鍵支援
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // 字體大小切換
+    function setFontSize(size, btn) {
+      document.body.classList.remove('font-large', 'font-xlarge');
+      if (size === 'large') document.body.classList.add('font-large');
+      if (size === 'xlarge') document.body.classList.add('font-xlarge');
+
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // 第 2 頁：互動資格檢測
+    function checkEligibility() {
+      const res = document.getElementById('q-residency').value;
+      const id = document.getElementById('q-identity').value;
+      const age = document.getElementById('q-age').value;
+      const box = document.getElementById('eligibilityResult');
+
+      if (res === 'no') {
+        box.style.borderLeftColor = '#dc2626';
+        box.innerHTML = '<strong>檢測結果（不符合）：</strong>屏東縣敬老卡僅限「設籍屏東縣」或「居留地為屏東縣且領有永久居留證」者申辦，請向您戶籍所在地的縣市政府洽詢當地敬老卡規定。';
+        return;
+      }
+
+      if (age === '65plus') {
+        box.style.borderLeftColor = '#0f766e';
+        box.innerHTML = '<strong>檢測結果（符合資格・立即可辦）：</strong>您目前已符合「屏東縣敬老卡」申辦資格！請攜帶身分證（或永久居留證）、2 吋照片 1 張及印章至全縣 33 處鄉鎮市公所免費辦理（當日領卡）。';
+      } else if (id === 'indigenous' && age === '55to64') {
+        box.style.borderLeftColor = '#d97706';
+        box.innerHTML = '<strong>檢測結果（2027年1月新制適用對象）：</strong>屏東縣政府已公告自民國 116 年（2027 年）1 月起，放寬「55 歲以上設籍屏東縣原住民」申辦敬老卡，屆時即可攜帶證件至公所辦理並享每月 1,000 點補助！';
+      } else {
+        box.style.borderLeftColor = '#dc2626';
+        box.innerHTML = '<strong>檢測結果（尚未達年齡門檻）：</strong>目前一般縣民需年滿 65 歲（含當月滿 65 歲）方可申辦；具原住民身分者自 2027 年 1 月起放寬至年滿 55 歲即可申辦。';
+      }
+    }
+
+    // 第 4 頁：雙錢包扣款試算
+    function calcFare() {
+      const type = document.getElementById('sim-transport').value;
+      const fare = Math.max(0, Number(document.getElementById('sim-fare').value) || 0);
+      const pts = Math.max(0, Number(document.getElementById('sim-points').value) || 0);
+      const box = document.getElementById('fareResult');
+
+      if (type === 'mrt') {
+        box.innerHTML = `<strong>試算結果（扣自費現金錢包）：</strong>搭乘縣外捷運或輕軌不扣社福點數，系統將直接從您的<strong>自費儲值錢包扣除 ${fare} 元</strong>（刷卡已享敬老半價優待，剩餘社福點數仍為 <strong>${pts} 點</strong>）。`;
+        return;
+      }
+
+      if (type === 'taxi') {
+        const maxSub = Math.min(100, pts);
+        const usedPts = Math.min(fare, maxSub);
+        const cashPaid = fare - usedPts;
+        box.innerHTML = `<strong>試算結果（計程車單趟最高補助 100 點）：</strong><br>
+          • 社福點數折抵：<strong>${usedPts} 點</strong>（剩餘點數：${pts - usedPts} 點）<br>
+          • 自費現金錢包扣除：<strong>${cashPaid} 元</strong>（提醒：上車刷卡前，自費錢包內務必預先儲值足夠現金，否則無法扣點）。`;
+        return;
+      }
+
+      // 台鐵或屏東公車（無單趟 100 點上限，扣至點數用完為止）
+      const usedPts = Math.min(fare, pts);
+      const cashPaid = fare - usedPts;
+      box.innerHTML = `<strong>試算結果（依實際優惠票價全額扣點）：</strong><br>
+        • 社福點數折抵：<strong>${usedPts} 點</strong>（剩餘點數：${pts - usedPts} 點）<br>
+        • 自費現金錢包扣除：<strong>${cashPaid} 元</strong>${cashPaid > 0 ? '（因當月點數不足，差額自動由自費錢包扣款）' : '（本趟完全免費！）'}`;
+    }
+
+    // 第 5 頁：服務項目分類篩選
+    function filterServices(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.service-item').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 第 7 頁：FAQ 折疊
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    // 初始化試算器
+    calcFare();
+  </script>
+</body>
+</html>
